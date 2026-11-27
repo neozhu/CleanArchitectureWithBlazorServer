@@ -24,13 +24,13 @@
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
         </PackageReference>
-        <PackageReference Include="MudBlazor" Version="9.12.0" />
+        <PackageReference Include="MudBlazor" Version="9.14.0" />
         <PackageReference Include="Blazor-ApexCharts" Version="8.0.0" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.0">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="SkiaSharp" Version="4.156.0" />
+        <PackageReference Include="SkiaSharp" Version="4.158.0" />
         
     </ItemGroup>
  

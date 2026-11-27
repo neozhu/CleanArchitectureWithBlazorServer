@@ -14,8 +14,8 @@
         </PackageReference>
         <PackageReference Include="Mediator.Abstractions" Version="3.0.2" />
         <PackageReference Include="Mapster" Version="10.0.14" />
-        <PackageReference Include="Ardalis.Specification" Version="9.3.1" />
-        <PackageReference Include="Ardalis.Specification.EntityFrameworkCore" Version="9.3.1" />
+        <PackageReference Include="Ardalis.Specification" Version="10.0.0" />
+        <PackageReference Include="Ardalis.Specification.EntityFrameworkCore" Version="10.0.0" />
         
         <PackageReference Include="FluentValidation" Version="12.2.0" />
         <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
