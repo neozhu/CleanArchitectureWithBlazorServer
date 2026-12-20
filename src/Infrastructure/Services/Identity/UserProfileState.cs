@@ -1,4 +1,5 @@
-﻿using CleanArchitecture.Blazor.Application.Common.Constants;
+﻿using AsyncKeyedLock;
+using CleanArchitecture.Blazor.Application.Common.Constants;
 using CleanArchitecture.Blazor.Application.Common.Security;
 using CleanArchitecture.Blazor.Application.Features.Identity.DTOs;
 using CleanArchitecture.Blazor.Domain.Identity;
@@ -18,7 +19,7 @@ public class UserProfileState : IUserProfileState, IDisposable
 
     private volatile UserProfile _currentValue = UserProfile.Empty;
     private string? _currentUserId;
-    private readonly SemaphoreSlim _semaphore = new(1, 1);
+    private readonly AsyncNonKeyedLocker _semaphore = new();
     private readonly TypeAdapterConfig _typeAdapterConfig;
     private readonly IFusionCache _fusionCache;
     private readonly IServiceScopeFactory _scopeFactory;
@@ -44,7 +45,7 @@ public class UserProfileState : IUserProfileState, IDisposable
         if (_currentUserId == userId && _currentValue != UserProfile.Empty)
             return;
 
-        await _semaphore.WaitAsync(cancellationToken);
+        using var _ = await _semaphore.LockAsync(cancellationToken);
         try
         {
             if (_currentUserId == userId && _currentValue != UserProfile.Empty)
@@ -60,10 +61,6 @@ public class UserProfileState : IUserProfileState, IDisposable
             _logger.LogError(ex, "Failed to initialize user profile for {UserId}", userId);
             throw;
         }
-        finally
-        {
-            _semaphore.Release();
-        }
     }
 
     public async Task RefreshAsync(CancellationToken cancellationToken = default)
@@ -71,7 +68,7 @@ public class UserProfileState : IUserProfileState, IDisposable
         if (string.IsNullOrWhiteSpace(_currentUserId))
             return;
 
-        await _semaphore.WaitAsync(cancellationToken);
+        using var _ = await _semaphore.LockAsync(cancellationToken);
         try
         {
             await ClearCacheAsync(_currentUserId);
@@ -84,10 +81,6 @@ public class UserProfileState : IUserProfileState, IDisposable
         {
             _logger.LogError(ex, "Failed to refresh user profile for {UserId}", _currentUserId);
             throw;
-        }
-        finally
-        {
-            _semaphore.Release();
         }
     }
 
@@ -173,7 +166,7 @@ public class UserProfileState : IUserProfileState, IDisposable
         if (string.IsNullOrWhiteSpace(_currentUserId))
             return;
 
-        await _semaphore.WaitAsync(cancellationToken);
+        using var _ = await _semaphore.LockAsync(cancellationToken);
         try
         {
             ArgumentNullException.ThrowIfNull(change);
@@ -205,10 +198,6 @@ public class UserProfileState : IUserProfileState, IDisposable
         {
             _logger.LogError(ex, "Failed to update user profile for {UserId}", _currentUserId);
             throw;
-        }
-        finally
-        {
-            _semaphore.Release();
         }
     }
 

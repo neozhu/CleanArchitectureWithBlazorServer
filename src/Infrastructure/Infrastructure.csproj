@@ -16,7 +16,7 @@
         <PackageReference Include="MailKit" Version="5.1.0" />
         <PackageReference Include="MimeKit" Version="5.1.0" />
         <PackageReference Include="Scriban" Version="7.6.1" />
-        <PackageReference Include="ZiggyCreatures.FusionCache" Version="2.10.0" />
+        <PackageReference Include="ZiggyCreatures.FusionCache.Locking.AsyncKeyed" Version="2.10.0" />
         <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="11.0.1" />
         <PackageReference Include="Microsoft.AspNetCore.Authentication.MicrosoftAccount" Version="11.0.1" />
         <PackageReference Include="Minio" Version="7.0.0" />
