@@ -19,6 +19,7 @@ using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using ZiggyCreatures.Caching.Fusion;
+using ZiggyCreatures.Caching.Fusion.Locking.AsyncKeyed;
 
 namespace CleanArchitecture.Blazor.Infrastructure;
 
@@ -330,6 +331,7 @@ public static class DependencyInjection
     {
         services.AddMemoryCache();
         services.AddFusionCache()
+                .WithMemoryLocker(new AsyncKeyedMemoryLocker())
                 .WithDefaultEntryOptions(new FusionCacheEntryOptions
                 {
                     Duration = TimeSpan.FromMinutes(30),

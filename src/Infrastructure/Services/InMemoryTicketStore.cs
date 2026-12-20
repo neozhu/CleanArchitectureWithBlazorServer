@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using ZiggyCreatures.Caching.Fusion;
+using ZiggyCreatures.Caching.Fusion.Locking.AsyncKeyed;
 
 namespace CleanArchitecture.Blazor.Infrastructure.Services
 {
@@ -49,7 +50,7 @@ namespace CleanArchitecture.Blazor.Infrastructure.Services
 
             _configureAction?.Invoke(options);
 
-            var cache = new FusionCache(options);
+            var cache = new FusionCache(options, memoryLocker: new AsyncKeyedMemoryLocker());
 
             // OPTIONAL (no DI):
             // If you want 2nd-level cache + backplane, wire them here:
